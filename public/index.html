@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OS Automation Agent - AI Chat</title>
+
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/sidebar.css" />
+    <link rel="stylesheet" href="/css/chat.css" />
+    <link rel="stylesheet" href="/css/projects.css" />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="app-container" id="app">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="logo">
+            <i data-lucide="cpu"></i>
+            <span>OS Agent</span>
+          </div>
+          <div class="view-toggle">
+            <button class="toggle-btn active" data-view="chat">
+              <i data-lucide="message-square"></i>
+              AI Chat
+            </button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="btn-icon" id="refreshBtn" title="Refresh">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+          <button class="btn-icon" id="settingsBtn" title="Settings">
+            <i data-lucide="settings"></i>
+          </button>
+          <button class="btn-primary" id="upgradeBtn">
+            <i data-lucide="zap"></i>
+            Upgrade
+          </button>
+        </div>
+      </header>
+
+      <div class="main-content">
+        <aside class="sidebar" id="sidebar">
+          <div class="search-container">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Search" id="searchInput" />
+            <kbd>⌘K</kbd>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="chat">
+              <i data-lucide="message-square"></i>
+              <span>AI Chat</span>
+            </a>
+            <a href="#" class="nav-item" data-section="projects">
+              <i data-lucide="folder"></i>
+              <span>Projects</span>
+              <span class="badge">7</span>
+            </a>
+            <a href="#" class="nav-item" data-section="templates">
+              <i data-lucide="file-text"></i>
+              <span>Templates</span>
+            </a>
+            <a href="#" class="nav-item" data-section="documents">
+              <i data-lucide="file"></i>
+              <span>Documents</span>
+              <button class="add-btn">
+                <i data-lucide="plus"></i>
+              </button>
+            </a>
+            <a href="#" class="nav-item" data-section="community">
+              <i data-lucide="users"></i>
+              <span>Community</span>
+              <span class="badge new">NEW</span>
+            </a>
+            <a href="#" class="nav-item" data-section="history">
+              <i data-lucide="clock"></i>
+              <span>History</span>
+            </a>
+          </nav>
+
+          <div class="sidebar-footer">
+            <div class="divider"></div>
+            <div class="footer-section">Settings & Help</div>
+            <a href="#" class="nav-item">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </a>
+            <a href="#" class="nav-item">
+              <i data-lucide="help-circle"></i>
+              <span>Help</span>
+            </a>
+
+            <div class="theme-toggle">
+              <button class="theme-btn active" data-theme="light">
+                <i data-lucide="sun"></i>
+                Light
+              </button>
+              <button class="theme-btn" data-theme="dark">
+                <i data-lucide="moon"></i>
+                Dark
+              </button>
+            </div>
+
+            <div class="user-profile">
+              <img
+                src="https://api.dicebear.com/7.x/avataaars/svg?seed=User"
+                alt="User"
+              />
+              <div class="user-info">
+                <div class="user-name">User</div>
+                <div class="user-email">user@example.com</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <main class="chat-container" id="chatContainer">
+          <div class="chat-header">
+            <div class="chat-title">
+              <img
+                src="https://api.dicebear.com/7.x/bottts/svg?seed=AI"
+                alt="AI"
+              />
+              <div>
+                <h2>OS Automation Agent</h2>
+                <p>Secure file system automation with AI</p>
+              </div>
+            </div>
+            <div class="chat-actions">
+              <button class="btn-icon" id="copyBtn" title="Copy">
+                <i data-lucide="copy"></i>
+              </button>
+              <button class="btn-icon" id="shareBtn" title="Share">
+                <i data-lucide="share"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages-area" id="messagesArea">
+            <div class="welcome-message">
+              <div class="welcome-icon">
+                <i data-lucide="sparkles"></i>
+              </div>
+              <h2>Welcome to OS Automation Agent</h2>
+              <p>
+                I can help you manage your file system, scan for malware, and
+                execute commands safely.
+              </p>
+
+              <div class="quick-actions">
+                <button class="quick-action" data-action="list-files">
+                  <i data-lucide="folder"></i>
+                  List Files
+                </button>
+                <button class="quick-action" data-action="scan-malware">
+                  <i data-lucide="shield"></i>
+                  Scan for Malware
+                </button>
+                <button class="quick-action" data-action="check-integrity">
+                  <i data-lucide="check-circle"></i>
+                  Check File Integrity
+                </button>
+                <button class="quick-action" data-action="system-info">
+                  <i data-lucide="cpu"></i>
+                  System Info
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-area">
+            <div class="input-container">
+              <button class="btn-icon" id="attachBtn" title="Attach file">
+                <i data-lucide="paperclip"></i>
+                Attach
+              </button>
+
+              <button class="btn-icon" id="voiceBtn" title="Voice message">
+                <i data-lucide="mic"></i>
+                Voice Message
+              </button>
+
+              <button class="btn-icon" id="promptsBtn" title="Browse prompts">
+                <i data-lucide="book-open"></i>
+                Browse Prompts
+              </button>
+
+              <div class="input-wrapper">
+                <textarea
+                  id="messageInput"
+                  placeholder="Send a message"
+                  rows="1"
+                ></textarea>
+                <button class="send-btn" id="sendBtn">
+                  <i data-lucide="send"></i>
+                </button>
+              </div>
+
+              <div class="character-count">
+                <span id="charCount">0</span>/3000
+              </div>
+            </div>
+
+            <div class="input-footer">
+              <small
+                >Agent may generate inaccurate information. Always verify
+                destructive commands.</small
+              >
+            </div>
+          </div>
+        </main>
+
+        <aside class="projects-panel" id="projectsPanel">
+          <div class="panel-header">
+            <h3>Projects (7)</h3>
+            <button class="btn-icon">
+              <i data-lucide="more-horizontal"></i>
+            </button>
+          </div>
+
+          <div class="panel-content">
+            <div class="project-item">
+              <h4>Generate 5 attention-grab...</h4>
+              <p>"Revolutionize Customer Enga...</p>
+            </div>
+            <div class="project-item">
+              <h4>Learning from 100 Years o...</h4>
+              <p>For all the ups & downs of t...</p>
+            </div>
+            <div class="project-item">
+              <h4>Research affiliates</h4>
+              <p>Research equities—the foun...</p>
+            </div>
+            <div class="project-item">
+              <h4>What does a senior lead de...</h4>
+              <p>Throughout your career, you'...</p>
+            </div>
+            <div class="project-item">
+              <h4>Write a sweet note to your...</h4>
+              <p>In the context of a design sy...</p>
+            </div>
+            <div class="project-item">
+              <h4>Meet with cake bakers</h4>
+              <p>Physical space is often consi...</p>
+            </div>
+            <div class="project-item">
+              <h4>Meet with cake bakers</h4>
+              <p>Physical space is often consi...</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="modal" id="approvalModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>🛑 Command Approval Required</h3>
+        </div>
+        <div class="modal-body">
+          <p>The agent wants to execute the following command:</p>
+          <pre class="command-preview" id="commandPreview"></pre>
+          <p class="warning">This action may modify or delete files. Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="denyBtn">Deny</button>
+          <button class="btn-danger" id="approveBtn">Approve</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Settings</h3>
+          <button class="close-btn" data-modal="settingsModal">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="setting-group">
+            <label>AI Provider</label>
+            <select id="providerSelect">
+              <option value="openai">OpenAI GPT-4</option>
+              <option value="anthropic">Anthropic Claude</option>
+              <option value="ollama">Ollama (Local)</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label>Safety Mode</label>
+            <div class="toggle-switch">
+              <input type="checkbox" id="safetyToggle" checked />
+              <span class="slider"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/chat.js"></script>
+    <script src="/js/sidebar.js"></script>
+    <script src="/js/projects.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
